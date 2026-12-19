@@ -367,6 +367,9 @@ python -X utf8 -m unittest discover -s scripts -p test_ultimate_ocr_parser.py
 
 Pengujian ini memeriksa proses penguraian teks, penanganan data, serta perilaku antarmuka tertentu. Pengujian tersebut melengkapi evaluasi yang menggunakan dataset beranotasi.
 
+## Link demo aplikasi
+https://www.loom.com/share/ccb9bcd2a0624e4db163c8706f758aa5
+
 ## Keterbatasan sistem
 
 - Kualitas ekstraksi dipengaruhi kejernihan foto, ketepatan OCR, dan tata letak struk. Periksa tanggal, kuantitas produk, harga, pajak, dan total sebelum menyimpan.
