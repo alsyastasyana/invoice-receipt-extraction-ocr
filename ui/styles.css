@@ -1,0 +1,510 @@
+/* Tema ringan menggunakan komponen Streamlit dan aset yang sudah ada. */
+:root {
+    --receipt-ink: #172f37;
+    --receipt-muted: #52636a;
+    --receipt-line: #d9e4e3;
+    --receipt-accent: #086e60;
+    --receipt-soft: #e8f4f0;
+}
+
+[data-testid="stAppViewContainer"] .block-container {
+    max-width: 1160px;
+    padding: 4rem 2rem 4rem;
+}
+
+/* Akses menu berada di pojok layar. */
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-navigation-trigger) {
+    position: fixed;
+    top: 0.35rem;
+    left: 0.75rem;
+    width: 104px;
+    z-index: 999991;
+}
+
+.st-key-navigation-trigger [data-testid="stButton"] button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--receipt-ink);
+    background: transparent;
+    box-shadow: none;
+}
+
+.st-key-navigation-trigger [data-testid="stButton"] button:hover,
+.st-key-navigation-trigger [data-testid="stButton"] button:active {
+    color: var(--receipt-accent);
+    background: var(--receipt-soft);
+}
+
+/* Dialog bawaan Streamlit menjadi panel navigasi dari tepi kiri. */
+[data-testid="stDialog"]:has(.st-key-navigation-drawer) [role="dialog"] {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: min(320px, calc(100vw - 32px)) !important;
+    max-width: min(320px, calc(100vw - 32px)) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 0.9rem 0.9rem 0 !important;
+    overflow-y: auto;
+    animation: navigation-slide-in 180ms ease-out;
+}
+
+/* Pertahankan judul dialog untuk pembaca layar dan gunakan identitas aplikasi sebagai header visual. */
+[data-testid="stDialog"]:has(.st-key-navigation-drawer) [role="dialog"] > :first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0 !important;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+[data-testid="stDialog"]:has(.st-key-navigation-drawer) [role="dialog"] > :nth-child(2) {
+    padding: 1.4rem 1.25rem 1.25rem !important;
+}
+
+[data-testid="stDialog"]:has(.st-key-navigation-drawer) [role="dialog"] > button {
+    top: 1.25rem !important;
+    right: 1rem !important;
+}
+
+.st-key-navigation-drawer .app-brand {
+    padding: 0.15rem 2rem 1.15rem 0;
+    border-bottom: 1px solid var(--receipt-line);
+    margin-bottom: 0.4rem;
+}
+
+.st-key-navigation-drawer [data-testid="stButton"] button {
+    justify-content: flex-start;
+    padding-inline: 1rem;
+    min-height: 48px;
+}
+
+@keyframes navigation-slide-in {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-testid="stDialog"]:has(.st-key-navigation-drawer) [role="dialog"] {
+        animation: none;
+    }
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.75rem;
+    background: var(--receipt-accent);
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1;
+    font-weight: 750;
+}
+
+.app-brand strong {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+}
+
+.app-brand small {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--receipt-muted);
+}
+
+[data-testid="stAppViewContainer"] h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    letter-spacing: -0.045em;
+    line-height: 1.16;
+    font-weight: 730;
+}
+
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3 {
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+}
+
+[data-testid="stAppViewContainer"] h3 {
+    font-size: 1.24rem;
+    font-weight: 680;
+}
+
+[data-testid="stMarkdownContainer"] ol.receipt-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    list-style: none;
+    margin: 0.55rem 0 0.6rem;
+    padding: 0;
+}
+
+.receipt-steps > li.receipt-step {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--receipt-line);
+    border-radius: 0.75rem;
+    color: var(--receipt-ink);
+    margin: 0;
+    list-style: none;
+}
+
+.receipt-steps > li.receipt-step.active {
+    border-color: var(--receipt-accent);
+    background: var(--receipt-soft);
+}
+
+.step-number {
+    flex: 0 0 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border-radius: 50%;
+    background: #eef2f2;
+    color: var(--receipt-muted);
+}
+
+.receipt-step.active .step-number,
+.receipt-step.done .step-number {
+    background: var(--receipt-accent);
+    color: #fff;
+}
+
+.step-copy strong,
+.step-copy small {
+    display: block;
+}
+
+.step-copy strong {
+    font-size: 0.94rem;
+    line-height: 1.3;
+}
+
+.step-copy small {
+    color: var(--receipt-muted);
+    font-size: 0.78rem;
+    line-height: 1.35;
+    margin-top: 0.12rem;
+}
+
+[data-testid="stForm"],
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-receipt-photo-panel),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-receipt-reading-panel),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-history-filters),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-history-list),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-history-detail),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-chat-examples),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-history-count),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-history-total) {
+    background: #fff;
+    border-radius: 0.8rem;
+    border-color: var(--receipt-line);
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 0.8rem;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    border: 1px dashed #9db3b0;
+    background: #f6faf9;
+    border-radius: 0.7rem;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: var(--receipt-muted);
+}
+
+[data-testid="stTextInputRootElement"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child {
+    border-color: #7a8f93;
+    border-radius: 0.5rem;
+}
+
+[data-testid="stTextInputRootElement"]:focus-within,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child:focus-within {
+    border-color: var(--receipt-accent);
+    box-shadow: 0 0 0 2px rgba(8, 110, 96, 0.16);
+}
+
+.st-key-receipt-photo-panel [data-testid="stImage"] img {
+    max-height: 420px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    margin: 0 auto;
+    display: block;
+}
+
+.st-key-review-photo [data-testid="stImage"] img {
+    max-height: 360px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    margin: 0 auto;
+    display: block;
+}
+
+.st-key-review-total [data-testid="stTextInputRootElement"] {
+    border-color: var(--receipt-accent);
+}
+
+.st-key-review-total input {
+    background: var(--receipt-soft);
+    color: var(--receipt-ink);
+    font-size: 1.22rem;
+    font-weight: 700;
+}
+
+.st-key-history-list {
+    gap: 0.65rem;
+}
+
+.st-key-history-list [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [class*="st-key-history-entry-"]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0.3rem 0.75rem 0.7rem;
+    border: 1px solid var(--receipt-line);
+    border-radius: 0.65rem;
+    background: #fff;
+}
+
+.st-key-history-list [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [class*="st-key-history-entry-selected-"]) {
+    background: var(--receipt-soft);
+    border-color: var(--receipt-accent);
+}
+
+.st-key-history-list [class*="st-key-history-entry-"] {
+    min-width: 0;
+    max-width: 100%;
+    gap: 0.2rem;
+}
+
+/* Blok HTML kartu harus ikut dihitung penuh dalam tinggi wadah Streamlit. */
+.st-key-history-list [class*="st-key-history-entry-"] [data-testid="stMarkdown"] > [data-testid="stMarkdownContainer"] {
+    margin-bottom: 0;
+}
+
+.st-key-history-list [class*="st-key-history-entry-"] [data-testid="stButton"] button {
+    justify-content: flex-start;
+    text-align: left;
+    padding-inline: 0.15rem;
+    border: 0;
+    background: transparent;
+    color: var(--receipt-ink);
+    box-shadow: none;
+}
+
+.st-key-history-list [class*="st-key-history-entry-"] [data-testid="stButton"] button:hover,
+.st-key-history-list [class*="st-key-history-entry-selected-"] [data-testid="stButton"] button {
+    color: var(--receipt-accent);
+}
+
+.history-entry-content {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.history-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 0.65rem;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--receipt-muted);
+    font-size: 0.86rem;
+}
+
+.history-entry-meta strong {
+    margin-left: auto;
+    min-width: 0;
+    max-width: 100%;
+    text-align: right;
+    color: var(--receipt-ink);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.history-entry-meta span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.history-entry-extra {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--receipt-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.history-store-name {
+    overflow-wrap: anywhere;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-history-payment) {
+    background: var(--receipt-soft);
+    border-color: var(--receipt-line);
+}
+
+.st-key-history-payment [data-testid="stMetricValue"] {
+    color: var(--receipt-accent);
+}
+
+.history-payment-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.history-payment-breakdown dt {
+    color: var(--receipt-muted);
+    font-size: 0.82rem;
+}
+
+.history-payment-breakdown dd {
+    margin: 0.15rem 0 0;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+[data-testid="stButton"] button,
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stDownloadButton"] button {
+    min-height: 44px;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+[data-testid="stAppViewContainer"] button:focus-visible,
+[data-testid="stSidebar"] button:focus-visible,
+[data-testid="stAppViewContainer"] input:focus-visible,
+[data-testid="stAppViewContainer"] textarea:focus-visible,
+[data-testid="stAppViewContainer"] summary:focus-visible {
+    outline: 2px solid var(--receipt-accent);
+    outline-offset: 2px;
+}
+
+[data-testid="stMetricValue"] {
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.15rem, 2.4vw, 2rem);
+}
+
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+    max-width: 100%;
+}
+
+@media (max-width: 840px) {
+    [data-testid="stAppViewContainer"] .block-container {
+        padding-inline: 1.05rem;
+    }
+
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: column;
+        gap: 0.9rem;
+    }
+
+    [data-testid="stHorizontalBlock"] > [data-testid="column"],
+    [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-width: 0;
+    }
+
+    .receipt-steps > li.receipt-step {
+        gap: 0.4rem;
+        padding: 0.7rem 0.55rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .history-payment-breakdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .app-brand {
+        gap: 0.45rem;
+    }
+
+    .app-brand .brand-mark {
+        flex-basis: 2rem;
+        height: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .app-brand strong {
+        font-size: 0.88rem;
+    }
+
+    .app-brand small {
+        font-size: 0.72rem;
+    }
+
+    [data-testid="stMarkdownContainer"] ol.receipt-steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .receipt-steps > li.receipt-step {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.55rem 0.5rem;
+        gap: 0.35rem;
+    }
+
+    .step-number {
+        flex-basis: 1.55rem;
+        height: 1.55rem;
+        width: 1.55rem;
+        font-size: 0.78rem;
+    }
+
+    .step-copy strong {
+        font-size: 0.83rem;
+    }
+
+    .step-copy small {
+        font-size: 0.7rem;
+    }
+
+    .st-key-receipt-photo-panel [data-testid="stImage"] img {
+        max-height: 330px;
+    }
+}

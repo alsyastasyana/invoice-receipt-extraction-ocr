@@ -1,0 +1,130 @@
+{
+  "mode": "ML only",
+  "n": 100,
+  "evaluated_at_utc": "2026-12-19T10:54:41.487978+00:00",
+  "dataset": "naver-clova-ix/cord-v2",
+  "split": "test",
+  "dataset_path": "data/evaluation/cord-v2/data/test-00000-of-00001-9c204eb3f4e11791.parquet",
+  "model": "davidpsb/layoutlmv3-cord-financial",
+  "device": "cpu",
+  "ocr": "pipeline.ocr_v2",
+  "ocr_config": {
+    "use_preprocessing": true,
+    "blur_size": 3,
+    "use_clahe": true,
+    "clip_limit": 2.0,
+    "thresh_method": "otsu",
+    "block_size": 11,
+    "c_value": 2
+  },
+  "use_regex": false,
+  "use_llm_gate": false,
+  "versions": {
+    "torch": "2.14.0",
+    "transformers": "4.57.6",
+    "python-doctr": "0.9.0",
+    "datasets": "5.0.1"
+  },
+  "metrics": {
+    "total_amount": {
+      "counts": {
+        "missed": 45,
+        "correct": 47,
+        "extra": 2,
+        "both_null": 3,
+        "wrong_value": 3,
+        "wrong_label_token": 0
+      },
+      "n_gt_present": 95,
+      "precision": 0.9038461538461539,
+      "recall": 0.49473684210526314,
+      "f1": 0.6394557823129251
+    },
+    "tax_amount": {
+      "counts": {
+        "missed": 39,
+        "both_null": 60,
+        "wrong_value": 1,
+        "correct": 0,
+        "wrong_label_token": 0,
+        "extra": 0
+      },
+      "n_gt_present": 40,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "subtotal": {
+      "counts": {
+        "missed": 39,
+        "both_null": 36,
+        "correct": 19,
+        "wrong_value": 6,
+        "wrong_label_token": 0,
+        "extra": 0
+      },
+      "n_gt_present": 64,
+      "precision": 0.76,
+      "recall": 0.296875,
+      "f1": 0.42696629213483145
+    },
+    "discount": {
+      "counts": {
+        "missed": 6,
+        "both_null": 94,
+        "correct": 0,
+        "wrong_value": 0,
+        "wrong_label_token": 0,
+        "extra": 0
+      },
+      "n_gt_present": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "store_name": {
+      "counts": {
+        "both_null": 100,
+        "correct": 0,
+        "wrong_value": 0,
+        "wrong_label_token": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      "n_gt_present": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "date": {
+      "counts": {
+        "both_null": 100,
+        "correct": 0,
+        "wrong_value": 0,
+        "wrong_label_token": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      "n_gt_present": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "invoice_number": {
+      "counts": {
+        "both_null": 100,
+        "correct": 0,
+        "wrong_value": 0,
+        "wrong_label_token": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      "n_gt_present": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "latency_median_ms": 2315.7156499801204,
+  "latency_p95_ms": 2807.7200749889016
+}

@@ -1,0 +1,106 @@
+{
+  "mode": "ml+regex",
+  "n": 100,
+  "metrics": {
+    "total_amount": {
+      "counts": {
+        "missed": 17,
+        "correct": 62,
+        "wrong_value": 11,
+        "extra": 2,
+        "wrong_label_token": 5,
+        "both_null": 3
+      },
+      "n_gt_present": 97,
+      "precision": 0.775,
+      "recall": 0.7848101265822784,
+      "f1": 0.7798742138364779
+    },
+    "tax_amount": {
+      "counts": {
+        "correct": 19,
+        "both_null": 58,
+        "extra": 2,
+        "wrong_value": 9,
+        "missed": 11,
+        "wrong_label_token": 1
+      },
+      "n_gt_present": 42,
+      "precision": 0.6129032258064516,
+      "recall": 0.6333333333333333,
+      "f1": 0.6229508196721313
+    },
+    "subtotal": {
+      "counts": {
+        "correct": 50,
+        "both_null": 34,
+        "missed": 12,
+        "extra": 2,
+        "wrong_value": 2,
+        "wrong_label_token": 0
+      },
+      "n_gt_present": 66,
+      "precision": 0.9259259259259259,
+      "recall": 0.8064516129032258,
+      "f1": 0.8620689655172414
+    },
+    "discount": {
+      "counts": {
+        "missed": 6,
+        "both_null": 94,
+        "correct": 0,
+        "wrong_value": 0,
+        "wrong_label_token": 0,
+        "extra": 0
+      },
+      "n_gt_present": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "store_name": {
+      "counts": {
+        "both_null": 100,
+        "correct": 0,
+        "wrong_value": 0,
+        "wrong_label_token": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      "n_gt_present": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "date": {
+      "counts": {
+        "both_null": 100,
+        "correct": 0,
+        "wrong_value": 0,
+        "wrong_label_token": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      "n_gt_present": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "invoice_number": {
+      "counts": {
+        "both_null": 100,
+        "correct": 0,
+        "wrong_value": 0,
+        "wrong_label_token": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      "n_gt_present": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "latency_median_ms": 1126.9148760000007,
+  "latency_p95_ms": 1692.776743400111
+}

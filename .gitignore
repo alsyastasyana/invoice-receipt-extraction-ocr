@@ -1,0 +1,123 @@
+# ==========================================
+# ENVIRONMENTS & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.git-credentials
+.venv/
+env/
+venv/
+
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# ==========================================
+# DATA & MODELS (JANGAN DI-PUSH — besar)
+# ==========================================
+data/
+models/
+layoutlmv3-cord-lora/
+layoutlmv3-cord-merged/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# ==========================================
+# ULTIMATE OCR v2 CACHE (~870 MB!) — KRITIS
+# ==========================================
+.ultimate_ocr/
+
+# ==========================================
+# RUNTIME ARTIFACTS (SQLite + FAISS)
+# ==========================================
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+vector_store.index
+vector_store_meta.json
+
+# ==========================================
+# BACKUPS
+# ==========================================
+*.bak
+*.bak_*
+*.backup
+*.old
+
+# ==========================================
+# EVAL — checkpoint JSON (bisa di-resume)
+# ==========================================
+eval/checkpoint_*.json
+eval/results/checkpoint_*.json
+notebooks/eval/checkpoint_*.json
+notebooks/smoke_test_output/
+
+# Hasil mentah eksperimen KIE lama (memuat rincian struk lokal)
+eval/results/ultimate_kie_comparison*.json
+eval/results/ultimate_kie_comparison.md
+
+# ==========================================
+# HF CACHE
+# ==========================================
+.cache/
+
+# Arsip pribadi dan salinan publikasi lokal
+/.local_archive/
+/github-ready/
+
+# ==========================================
+# VS CODE & OS
+# ==========================================
+.vscode/
+.idea/
+*.Zone.Identifier
+Thumbs.db
+.DS_Store
+
+# ==========================================
+# DATASET SAMPLES & TEST ASSETS
+# (bisa di-download / diregenerate)
+# ==========================================
+assets/CORD_v2/
+assets/new_sample/
+assets/test_ocr/
+assets/photo_*.jpg
+assets/20261207_*.jpg
+assets/solariaaa*.jpg
+assets/occr.jpg
+assets/struk_test_232.png
+assets/struk_test_alt.jpg
+assets/receipt_1.png
+assets/Screenshot*.png
+
+# ==========================================
+# LOGS
+# ==========================================
+*.log
+logs/
